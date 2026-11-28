@@ -41,7 +41,7 @@ O valor depende bastante do projeto, por isso não existe tabela fixa. Para sabe
 Custos opcionais, depois que o site vai ao ar:
 
 - **Treinamento e manutenção:** a partir de R$ 150 por mês
-- **Banco de dados** (cadastros, agendamentos, área do cliente): R$ 100 por mês
+- **Banco de dados** (cadastros, agendamentos, área do cliente): a partir de R$ 80 por mês
 - **Métricas** (visitas, origem e interesse dos visitantes): R$ 100 por mês
 - **Domínio** (ex.: seunegocio.com.br): até R$ 100 por ano
 
