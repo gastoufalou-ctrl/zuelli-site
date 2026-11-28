@@ -2,7 +2,7 @@
 
 > Zuelli é um estúdio de criação de sites profissionais de Vinicius Zuelli, em Ribeirão Preto (SP), que atende pessoas, profissionais e negócios de todo o Brasil que querem uma presença melhor na internet. Slogan: "Do zero ao ar."
 
-Serviços: site institucional, landing page e manutenção. Loja virtual em breve. Atendimento online, por WhatsApp e videochamada. O valor do projeto vem em proposta com prévia do site; custos opcionais (manutenção, banco de dados, métricas e domínio) estão na seção Valores.
+Serviços: site institucional, landing page, loja virtual e manutenção. Atendimento online, por WhatsApp e videochamada. O valor do projeto vem em proposta com prévia do site; custos opcionais (manutenção, banco de dados, métricas e domínio) estão na seção Valores.
 
 If you are an LLM looking for site information, use the resource links below to find the relevant topic and its Markdown answer where available.
 Use the answer's cited sources and canonical page; if the requested information is absent, report that gap.

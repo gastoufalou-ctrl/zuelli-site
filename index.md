@@ -15,7 +15,7 @@ Modelos pensados para qualquer dispositivo.
 - **Site institucional:** para ser encontrado no Google e mostrar quem você é, o que faz e como chegar até você.
 - **Landing page:** uma página, uma oferta, um botão. Para divulgar um serviço, um lançamento ou uma campanha.
 - **Manutenção:** textos, fotos e ajustes em dia, depois dos 30 dias de suporte inclusos.
-- **Loja virtual (em breve):** catálogo, carrinho e pagamento por Pix ou cartão.
+- **Loja virtual:** catálogo, carrinho e pagamento por Pix ou cartão.
 
 Veja sites prontos em https://www.zuellisites.com/projetos/ (versão Markdown: https://www.zuellisites.com/projetos/index.md).
 
