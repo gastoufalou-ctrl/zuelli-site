@@ -13,11 +13,12 @@ No máximo uma por semana. Semana sem notícia boa = não posta.
 - Título reescrito com palavras próprias (nunca copiar a manchete ou colar print da matéria).
 - Sempre citar a fonte e a data.
 - Nada de tom alarmista, nada de preços.
-- A figurinha (enquete ou caixa de pergunta) é colocada no app, no espaço vazio abaixo da pergunta.
+- Sem figurinha de interação por enquanto (poucos seguidores). O story fecha com um convite para o direct.
+- Publicação: domingo às 9h.
 
 ## Gerar
     python3 gerar.py exemplo.json saida.png
 
-Campos: titulo, fonte, data, muda, pergunta, fundo (escuro, turquesa ou claro).
+Campos: titulo, fonte, data, muda, fechamento (opcional), fundo (escuro, turquesa ou claro).
 
 Esta pasta não é publicada no site (ver .vercelignore).

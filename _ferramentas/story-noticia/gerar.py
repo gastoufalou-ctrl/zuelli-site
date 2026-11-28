@@ -8,7 +8,7 @@ Campos do JSON:
   fonte    nome do veículo ou da empresa que anunciou (ex.: "Blog do Google Brasil")
   data     data da notícia (ex.: "20/10/2026")
   muda     "o que muda para você", 1 ou 2 frases práticas (até ~170 caracteres)
-  pergunta texto que fica acima do espaço da figurinha (ex.: "Você já tem Perfil da Empresa no Google?")
+  fechamento opcional: frase final (padrão: "Quer entender o que isso muda no seu caso? Me chama no direct.")
   fundo    opcional: "escuro" (padrão), "turquesa" ou "claro", para variar o feed de stories
 
 Requisitos: python3 com playwright e um Chrome/Chromium (executável em CHROME ou /usr/bin/google-chrome).
@@ -32,6 +32,7 @@ def logo(t):
 
 def montar(d):
     t = TEMAS.get(d.get("fundo", "escuro"), TEMAS["escuro"])
+    d = {"fechamento": "Quer entender o que isso muda no seu caso? Me chama no direct.", **d}
     e = {k: html.escape(str(v)) for k, v in d.items()}
     return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
 @font-face{{font-family:SG;src:url(file://{FONTES}/SpaceGrotesk-300-700.woff2) format('woff2');font-weight:300 700}}
@@ -45,16 +46,14 @@ body{{width:1080px;height:1920px;background:{t["bg"]};color:{t["txt"]};font-fami
 .card{{margin-top:56px;border-radius:32px;background:{t["card"]};border:2px solid {t["borda"]};padding:40px 44px}}
 .rot{{font-family:SM;font-size:26px;color:{t["ac"]}}}
 .muda{{font-size:44px;line-height:1.3;font-weight:500;margin-top:14px;color:{t["txt"]}}}
-.perg{{font-size:46px;font-weight:600;letter-spacing:-.02em;margin-top:56px}}
-.sticker{{height:300px}}
+.perg{{font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:64px}}
 .pe{{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:600}}
 </style></head><body><div class="s">
 <div class="tag">&lt;viu essa?&gt;</div>
 <div class="tit">{e["titulo"]}</div>
 <div class="fonte">fonte: {e["fonte"]} · {e["data"]}</div>
 <div class="card"><div class="rot">o que muda para você</div><div class="muda">{e["muda"]}</div></div>
-<div class="perg">{e["pergunta"]}</div>
-<div class="sticker"></div>
+<div class="perg">{e["fechamento"]}</div>
 <div style="flex:1"></div>
 <div class="pe">{logo(t)}<span>@zuellidev</span></div>
 </div></body></html>'''
