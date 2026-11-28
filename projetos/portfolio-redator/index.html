@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio de Redação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm and editorial: lots of air so a writer's long texts feel light
+   IDEA   a clean proof sheet: one sentence at a time, revised in pencil, the reason beside it
+   PICTURE a pale card where a single headline is rewritten, then the next
+   COLOUR near-white ground, soft ink, pastel fields (blush, sage, sky, lavender) per area, slate pencil
+   TYPE   Fraunces for display, Newsreader for reading, Instrument Sans for UI, Caveat for the pencil
+   LAYOUT name and intro across the top, proof card full width under it; cards in a quiet grid; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#16171b);--ink:light-dark(#2a2c33,#e7e6e3);--mut:light-dark(#7a7d87,#9a9ca5);--line:light-dark(#ecebe7,#2a2b31);--pen:light-dark(#5b6c94,#a9b6d8);--paper:light-dark(#ffffff,#1d1e23);--hl:light-dark(#f6eec9,#4a4530);--blush:light-dark(#f6e8e3,#2a2224);--sage:light-dark(#e7eee6,#1f2622);--sky:light-dark(#e6edf5,#1e232b);--lav:light-dark(#ece8f4,#24212b);--disp:"Fraunces",Georgia,serif;--read:"Newsreader",Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;--rs:19px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.hero{padding-top:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(40px,7vw,96px)}
+.top b{font:500 17px var(--disp)}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mut);font-size:15px}
+.top nav a:hover{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+h1.name{font:500 clamp(48px,7vw,92px)/1 var(--disp);letter-spacing:-.03em;margin:0}
+.intro p{font-size:17px;line-height:1.6;margin:0 0 22px;max-width:44ch;color:var(--mut)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.sheet{background:var(--sky);border-radius:20px;padding:clamp(28px,5vw,64px);min-height:clamp(240px,26vw,300px);display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px 56px;align-items:center}
+.slab{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut)}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.15;transition:opacity .3s}
+.dots i.on{opacity:.6}
+.tx{font:400 clamp(24px,3.2vw,40px)/1.3 var(--disp);letter-spacing:-.015em;margin:0;transition:opacity .5s}
+.tx del{text-decoration:none;position:relative;transition:color .4s}
+.tx del::after{content:"";position:absolute;left:-2px;right:-2px;top:56%;height:2px;background:var(--pen);transform:scaleX(0);transform-origin:left;transition:transform .7s ease}
+.tx ins{text-decoration:none;font:600 1.05em/1 var(--hand);color:var(--pen);display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 1s steps(20)}
+.sheet.s del{color:var(--mut)}
+.sheet.s del::after{transform:scaleX(1)}
+.sheet.i ins{clip-path:inset(0 0 0 0)}
+.mn{font:500 22px/1.2 var(--hand);color:var(--pen);opacity:0;transition:opacity .6s}
+.sheet.n .mn{opacity:1}
+.sheet.f .tx,.sheet.f .mn{opacity:0}
+.works{padding-top:clamp(56px,8vw,112px)}
+.whead{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:36px}
+h2{font:500 clamp(32px,4vw,46px)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.whead p,.lead{margin:0;color:var(--mut);max-width:48ch;font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mut);font-size:15px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{text-align:left;border:0;border-radius:16px;padding:28px 26px 24px;display:flex;flex-direction:column;gap:14px;min-height:250px;transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.card[data-t=blush]{background:var(--blush)}
+.card[data-t=sage]{background:var(--sage)}
+.card[data-t=sky]{background:var(--sky)}
+.card[data-t=lav]{background:var(--lav)}
+.ctype{font-size:13px;color:var(--mut)}
+.card h3{font:500 25px/1.15 var(--disp);letter-spacing:-.01em;margin:0;text-wrap:balance;flex:1}
+.cfoot{display:flex;justify-content:space-between;align-items:end;gap:8px 12px;flex-wrap:wrap;font-size:14px}
+.cfoot strong{font-weight:500}
+.cfoot span{color:var(--mut);font-size:13px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:40px}
+.step h3{font:500 22px var(--disp);margin:0 0 8px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.contact .in{background:var(--blush);border-radius:20px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+.contact p{margin:0;color:var(--mut)}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mail code{font:500 clamp(17px,2vw,21px) var(--ui);overflow-wrap:anywhere}
+footer{padding:24px max(5vw,16px) 40px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:calc(1160px + 10vw);margin:0 auto}
+.reader{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.reader[hidden]{display:none}
+.rbar{height:2px;background:transparent}
+#rprog{height:100%;width:0;background:var(--pen);opacity:.6}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px max(3vw,16px)}
+.ibtn{min-height:42px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--mut);white-space:nowrap;font-size:15px}
+.ibtn:hover{color:var(--ink);background:var(--paper)}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--paper);border-radius:999px;padding:4px;box-shadow:0 0 0 1px var(--line)}
+.tab{min-height:38px;padding:0 16px;border:0;background:none;border-radius:999px;color:var(--mut);white-space:nowrap;font-size:15px}
+.tab[aria-selected=true]{color:var(--ink);background:var(--sky)}
+.rtools{display:flex;gap:2px}
+.rscroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.rwrap{max-width:1040px;margin:0 auto;padding:clamp(32px,5vw,72px) max(3vw,16px) 96px}
+.rmeta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:14px}
+#rtitle{font:500 clamp(32px,4.4vw,50px)/1.08 var(--disp);letter-spacing:-.02em;margin:0 0 16px;max-width:20ch;text-wrap:balance}
+.rsum{font:italic 400 19px/1.5 var(--read);color:var(--mut);max-width:56ch;margin:0 0 48px}
+.rgrid{display:grid;grid-template-columns:minmax(0,640px) 260px;gap:64px;position:relative}
+.rtext{font:400 var(--rs)/1.7 var(--read)}
+.rtext p{margin:0 0 1.2em}
+.rtext h3{font:500 1.1em/1.2 var(--disp);margin:1.8em 0 .4em}
+mark.an{background:var(--hl);color:inherit;cursor:pointer;padding:1px 3px;border-radius:3px}
+mark.an sup{font:500 10px var(--ui);color:var(--pen);margin-left:2px}
+mark.an.on{background:color-mix(in srgb,var(--hl) 70%,var(--pen) 30%)}
+.rnotes{position:relative}
+.nt{position:absolute;left:0;right:0;padding:0 0 0 2px;transition:opacity .2s;opacity:.55}
+.nt.on{opacity:1}
+.nt b{font:500 12px var(--ui);color:var(--mut);display:block;margin-bottom:2px}
+.nt p{margin:0;font:500 20px/1.2 var(--hand);color:var(--pen)}
+.rnotes-h{font-size:13px;color:var(--mut);margin:0 0 10px}
+.pane h3{font:500 21px/1.2 var(--disp);margin:0 0 10px}
+.idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;max-width:940px}
+.idea p,.idea li{font:400 18px/1.65 var(--read)}
+.idea p{margin:0}
+.idea ul{margin:0;padding-left:1.1em}
+.idea li{margin-bottom:8px}
+.cut{list-style:none;padding:0!important}
+.cut li{color:var(--mut)}
+.cut s{text-decoration-color:var(--pen);text-decoration-thickness:1.5px}
+.big{font:400 clamp(24px,3vw,32px)/1.3 var(--disp);max-width:30ch;margin:0 0 40px;text-wrap:balance}
+.mrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:8px 32px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.mrow .lab b{display:block;font-weight:500}
+.mrow .lab small{color:var(--mut);font-size:13px}
+.trk{position:relative;height:24px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.seg{position:absolute;top:11px;height:2px;background:var(--pen);opacity:.5}
+.dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.dot.a{border:1.5px solid var(--mut);background:var(--bg)}
+.dot.d{background:var(--pen)}
+.vals{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vals span{color:var(--mut)}
+.vals strong{font:500 22px var(--disp);margin-left:6px}
+.vals em{display:block;font-style:normal;font-size:13px;color:var(--pen)}
+.legend{display:flex;gap:20px;font-size:13px;color:var(--mut);margin:12px 0 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.rnext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:72px}
+.rnext button{border:0;border-radius:14px;background:var(--paper);box-shadow:0 0 0 1px var(--line);text-align:left;padding:18px 20px}
+.rnext button:last-child{text-align:right}
+.rnext button:hover{box-shadow:0 0 0 1px var(--mut)}
+.rnext small{display:block;color:var(--mut);font-size:13px;margin-bottom:4px}
+.rnext span{font:500 18px/1.25 var(--disp)}
+.notepop{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--paper);border-radius:14px;padding:16px 18px;box-shadow:0 0 0 1px var(--line),0 10px 30px #0000001f}
+.notepop b{font-size:12px;color:var(--mut);font-weight:500}
+.notepop p{margin:4px 0 10px;font:500 22px/1.2 var(--hand);color:var(--pen)}
+.notepop button{min-height:40px;border:0;border-radius:999px;background:var(--sky);padding:0 16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:70;font-size:14px}
+@media(max-width:999px){.rgrid{grid-template-columns:minmax(0,1fr)}.rnotes{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr)}.idea{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:28px}.card{min-height:200px}.contact .in{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr) auto}.trk{grid-column:1/-1;grid-row:2}.rhead{padding-inline:10px}.tabs{order:3;width:100%}.rnext{grid-template-columns:minmax(0,1fr)}.rnext button:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hl{display:flex;gap:12px;align-items:center}.zv-voltar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink)}.zv-voltar:hover{border-color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="in">
+    <div class="top">
+      <span class="hl"><a class="zv-voltar" href="/projetos/portfolios/" aria-label="Voltar para os portfólios da Zuelli" title="Voltar para os portfólios da Zuelli"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><b>Marina Toledo</b></span>
+      <nav aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#processo">Como trabalho</a><a href="#contato">Contato</a></nav>
+    </div>
+    <div class="intro">
+      <h1 class="name">Marina Toledo</h1>
+      <div>
+        <p>Redatora publicitária e de conteúdo em São Paulo. Escrevo campanhas, telas de aplicativo, artigos e roteiros para marcas que precisam ser entendidas na primeira leitura.</p>
+        <div class="ctas"><a class="btn solid" href="#trabalhos">Ler os trabalhos</a><a class="btn" href="#contato">Falar comigo</a></div>
+      </div>
+    </div>
+    <div class="sheet" id="sheet" aria-label="Exemplo de revisão de texto">
+      <div class="slab"><span>Revisão</span><span class="dots" id="dots"><i></i><i></i><i></i></span></div>
+      <p class="tx" id="ptx"></p>
+      <span class="mn" id="pmn"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band works" id="trabalhos">
+    <div class="in">
+      <div class="whead">
+        <div>
+          <h2>Trabalhos</h2>
+          <p>Seis peças. Cada uma abre com o texto inteiro, as notas sobre as escolhas e o que aconteceu depois.</p>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="processo">
+    <div class="in">
+      <h2>Como trabalho</h2>
+      <p class="lead">Texto bom parece simples porque alguém fez as escolhas difíceis antes. Toda entrega vem com um memorando curto explicando essas escolhas.</p>
+      <div class="steps">
+        <div class="step"><h3>Escuto</h3><p>Briefing em conversa. Saio sabendo o que precisa mudar depois que o texto for lido.</p></div>
+        <div class="step"><h3>Investigo</h3><p>Leio o que o público escreve: avaliações, comentários, buscas. As melhores frases costumam estar lá.</p></div>
+        <div class="step"><h3>Escrevo muito</h3><p>Dezenas de títulos para chegar a um. Os descartados também aparecem aqui.</p></div>
+        <div class="step"><h3>Lapido</h3><p>Corto adjetivo, troco promessa vaga por fato que dá para conferir e leio em voz alta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contato">
+    <div class="in">
+      <div>
+        <h2>Tem um texto que precisa funcionar?</h2>
+        <p>Conte o que você precisa e para quando. Respondo em até um dia útil.</p>
+      </div>
+      <div class="mail"><code id="email">marina@exemplo.com.br</code><button class="btn solid" id="copymail" type="button">Copiar e-mail</button></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Marina Toledo, redação</span><span>Conteúdo de exemplo. Para usar com seus textos, edite a lista PECAS no início do script.</span></footer>
+
+<div id="reader" class="reader" role="dialog" aria-modal="true" aria-labelledby="rtitle" hidden>
+  <div class="rbar"><div id="rprog"></div></div>
+  <div class="rhead">
+    <button class="ibtn" id="rclose" type="button">← Trabalhos</button>
+    <div class="tabs" role="tablist" aria-label="Partes da peça">
+      <button class="tab" role="tab" data-tab="texto" aria-selected="true" type="button">Texto completo</button>
+      <button class="tab" role="tab" data-tab="ideia" aria-selected="false" type="button">A ideia</button>
+      <button class="tab" role="tab" data-tab="result" aria-selected="false" type="button">Resultados</button>
+    </div>
+    <div class="rtools">
+      <button class="ibtn" id="fminus" type="button" aria-label="Diminuir letra">A−</button>
+      <button class="ibtn" id="fplus" type="button" aria-label="Aumentar letra">A+</button>
+      <button class="ibtn" id="rlink" type="button">Copiar link</button>
+    </div>
+  </div>
+  <div class="rscroll" id="rscroll">
+    <div class="rwrap">
+      <div class="rmeta" id="rmeta"></div>
+      <h1 id="rtitle"></h1>
+      <p class="rsum" id="rsum"></p>
+      <section class="pane" id="p-texto" role="tabpanel">
+        <div class="rgrid"><article class="rtext" id="rtext"></article><aside class="rnotes" id="rnotes" aria-label="Notas da redatora"></aside></div>
+      </section>
+      <section class="pane" id="p-ideia" role="tabpanel" hidden></section>
+      <section class="pane" id="p-result" role="tabpanel" hidden></section>
+      <nav class="rnext" id="rnext" aria-label="Outras peças"></nav>
+    </div>
+  </div>
+  <div class="notepop" id="notepop" hidden><b></b><p></p><button type="button" id="popclose">Fechar nota</button></div>
+</div>
+
+<script>
+{
+/* ============================================================
+   PECAS: troque pelos seus trabalhos.
+   texto: parágrafos separados por linha em branco.
+          "## Título" vira subtítulo.
+          [[trecho|nota]] marca o trecho e cria uma nota de margem.
+   resultados: antes e depois; menor:true quando cair é bom.
+          un: "%", "º" (posição), "tempo" (em segundos) ou "".
+   ============================================================ */
+const PECAS=[
+{slug:"cafe-aurora",cliente:"Café Aurora",area:"Publicidade",formato:"Manifesto de lançamento",ano:2025,
+titulo:"Café não é tudo igual. A gente prova.",
+resumo:"Manifesto para a linha de cafés especiais de uma torrefação familiar de Minas. Virou locução do vídeo de 60 segundos, verso da embalagem e abertura da loja online.",
+destaque:"Lote esgotado em 19 dias",
+texto:`Tem café que acorda. E tem café que faz você reparar que acordou.
+
+O nosso nasce no [[Sul de Minas, a 1.100 metros de altitude|Quem compra café especial sabe o que altitude significa. Quem não sabe, entende como cuidado.]], de grãos colhidos quando estão vermelhos, nem antes, nem depois. Quem colhe tem nome: seu Jair, dona Cida e o Tiago, que voltou da cidade para cuidar do sítio do avô.
+
+A gente torra pouco de cada vez. [[Torrado na terça, na sua xícara na quinta.|Antes era "feito com muito carinho". Todo café diz isso. Prazo é uma promessa que dá para conferir.]] Porque café é fruta, e fruta tem tempo.
+
+Não vamos dizer que é o melhor café do mundo. Cada um tem o seu. A gente só pede uma coisa: prove devagar, sem açúcar na primeira vez. Depois, faça como quiser.
+
+[[Aurora. Para quem presta atenção.|A assinatura fecha o argumento do texto inteiro. Foi a 14ª opção testada.]]`,
+ideia:{briefing:"Torrefação pequena, três rótulos novos e verba curta. Um único texto precisava funcionar em vídeo, na embalagem e na loja online.",
+insight:"Quem compra café especial não quer ser convencido de que o café é bom. Quer sinais de que alguém prestou atenção em cada etapa. O texto é feito só de sinais verificáveis: altitude, nomes, prazo.",
+decisoes:["Nenhum adjetivo de sabor no corpo do texto. O sabor fica para o rótulo de cada café.","Frases curtas para caber na locução em 58 segundos.","Admitir que não é o melhor do mundo, para ganhar a confiança de quem já ouviu isso de todo mundo."],
+descartados:["O café que o seu dia merece.","Do pé à xícara, com amor.","Aurora: um novo jeito de acordar."]},
+resultadoFrase:"O lote de lançamento acabou em 19 dias, e o vídeo foi o mais assistido até o fim na história da marca.",
+resultados:[{label:"Conversão da loja online",nota:"Trimestre anterior contra os 30 dias seguintes",antes:1.2,depois:2.9,un:"%"},{label:"Vídeo assistido até o fim",nota:"Contra o vídeo institucional anterior",antes:22,depois:47,un:"%"}]},
+
+{slug:"banco-lume",cliente:"Banco Lume",area:"Produto e UX",formato:"UX writing",ano:2025,
+titulo:"O cadastro do cartão em cinco telas",
+resumo:"Reescrita de todo o fluxo de pedido de cartão em um app de banco digital: botões, ajudas, mensagens de erro e telas de espera.",
+destaque:"+19 pontos de cadastros concluídos",
+texto:`## Boas-vindas
+Seu cartão em 5 minutos. Sem anuidade e sem letra miúda.
+Botão: [[Quero meu cartão|Antes era "Clique aqui para começar". Botão bom fala na voz de quem clica.]]
+
+## Dados pessoais
+Precisamos de alguns dados para conferir que você é você.
+Ajuda do campo CPF: só os números, a gente coloca os pontos.
+Erro: [[Esse CPF parece ter um número a menos. Confere pra gente?|Erro não acusa. Diz o que provavelmente aconteceu e devolve o controle para a pessoa.]]
+
+## Renda
+Quanto entra por mês, mais ou menos?
+Ajuda: [[Isso define seu limite inicial. Ele pode subir com o tempo, conforme você usa.|Era aqui que mais gente desistia. Explicar o porquê no momento da pergunta derrubou o abandono.]]
+
+## Análise
+Estamos olhando seu pedido. Costuma levar menos de 2 minutos.
+Se demorar: ainda estamos aqui. Pode fechar o app, a gente avisa por notificação quando terminar.
+
+## Aprovado
+Pronto, Ana. Seu limite inicial é de R$ 800.
+Seu cartão virtual já funciona. O físico chega em até 7 dias úteis.
+Botão: [[Usar agora|A última tela termina em ação, não em parabéns.]]`,
+ideia:{briefing:"O fluxo de cadastro perdia 61% das pessoas no caminho, a maior parte na tela de renda.",
+insight:"Ninguém desistia por preguiça. Desistia por desconfiança. Cada tela precisava responder, antes de perguntar, por que o banco queria saber aquilo.",
+decisoes:["Tratamento por você e frases de até 12 palavras.","Toda mensagem de erro com causa provável e próximo passo.","Tempo estimado em toda tela de espera."],
+descartados:["Bem-vindo(a) ao futuro das finanças!","Dados inválidos. Tente novamente.","Aguarde..."]},
+resultadoFrase:"Mais 19 pontos de cadastros concluídos, mudando só o texto das telas.",
+resultados:[{label:"Cadastros concluídos",nota:"Teste A/B de 4 semanas, mesmo tráfego",antes:39,depois:58,un:"%"},{label:"Abandono na tela de renda",nota:"Aqui, cair é bom",antes:34,depois:15,un:"%",menor:true},{label:"Chamados sobre cadastro por semana",nota:"Média de 4 semanas",antes:412,depois:180,un:"",menor:true}]},
+
+{slug:"otica-lumiar",cliente:"Ótica Lumiar",area:"Conteúdo",formato:"Artigo de blog e SEO",ano:2024,
+titulo:"6 sinais de que o grau dos seus óculos mudou",
+resumo:"Artigo para uma ótica de bairro aparecer no Google quando alguém desconfia que está enxergando pior, sem parecer clínica e sem prometer diagnóstico.",
+destaque:"Do 38º ao 3º lugar no Google",
+texto:`Ninguém acorda um dia enxergando pior. O grau muda devagar, e o cérebro compensa tão bem que a gente só percebe quando alguém pergunta se você está apertando os olhos. [[Se você chegou até aqui, talvez já tenha ouvido isso.|A abertura conversa com a dúvida de quem pesquisou, em vez de começar com definição de dicionário.]]
+
+## 1. A dor de cabeça tem horário
+Aparece no fim da tarde, depois de horas de tela ou leitura, e some no fim de semana.
+
+## 2. Você afasta o celular para ler
+Se o braço virou régua, a visão de perto pode ter mudado. É comum depois dos 40.
+
+## 3. Dirigir à noite ficou desconfortável
+Faróis parecem espalhados e as placas só ficam nítidas quando você já está perto.
+
+## 4. Você fecha um olho sem perceber
+É o cérebro escolhendo o olho que enxerga melhor naquele momento.
+
+## 5. Os óculos parecem sujos, mas estão limpos
+[[Você limpa a lente, coloca de volta e continua tudo meio embaçado.|Cada sinal é uma cena que a pessoa reconhece. Ninguém pesquisa "acuidade visual", pesquisa "óculos parecendo sujo".]]
+
+## 6. Faz mais de dois anos do último exame
+Para adultos sem queixas, a recomendação mais comum é revisar a cada um ou dois anos.
+
+## O que fazer agora
+Marque uma consulta com um oftalmologista. Só ele pode dizer se o grau mudou e por quê. [[A gente não faz exame. A gente faz os óculos depois dele.|Ótica não pode diagnosticar. Deixar isso claro protegeu a marca e virou argumento de confiança.]] Traga a receita e ajustamos suas lentes no mesmo dia.`,
+ideia:{briefing:"Ótica de bairro querendo aparecer nas buscas de quem tem dúvida sobre a própria visão, sem competir com clínicas.",
+insight:"Quem pesquisa se o grau aumentou está em dúvida, não em compra. O texto resolve a dúvida primeiro e só no fim lembra que a ótica existe.",
+decisoes:["Título em lista, porque é o formato que essa busca favorece e que o leitor escaneia.","Cada sinal descrito como uma situação do dia a dia.","Nenhuma promessa de diagnóstico: a ótica encaminha para o médico."],
+descartados:["Tudo sobre grau de óculos","Sua visão merece o melhor cuidado"]},
+resultadoFrase:"Em quatro meses o artigo virou a página mais visitada do site e passou a trazer agendamentos toda semana.",
+resultados:[{label:"Posição média na busca principal",nota:"Google, média do mês",antes:38,depois:3,un:"º",menor:true},{label:"Ajustes de lente vindos do artigo",nota:"Por mês",antes:2,depois:27,un:""}]},
+
+{slug:"sebo-nuvem",cliente:"Sebo Nuvem",area:"Conteúdo",formato:"E-mail marketing",ano:2024,
+titulo:"Esta Black Friday a gente não vai gritar",
+resumo:"E-mail de Black Friday para um sebo online que não podia dar desconto. Trocou a liquidação por uma carta de livreiro.",
+destaque:"Abertura de 22% para 41%",
+texto:`Assunto: Esta Black Friday a gente não vai gritar
+Pré-cabeçalho: Chegaram 1.200 livros. Nenhum com contagem regressiva.
+
+Oi, Joana.
+
+Todo ano, nesta semana, sua caixa de entrada vira uma feira. [[A gente preferiu mandar uma carta.|No dia em que todo e-mail grita, o diferencial era o tom. O texto inteiro é escrito como carta de livreiro.]]
+
+Chegaram 1.200 livros esta semana. Tem a biblioteca inteira de um professor de história que se aposentou, uma caixa de poesia brasileira dos anos 70 e, sim, o Machado que você procurou em março e não achou. [[Ele está separado no seu nome até domingo.|Frase personalizada pelo histórico de buscas. Só aparece para quem procurou um título que voltou ao estoque.]]
+
+Não tem 70% de desconto. Livro usado já é barato, e quem vende para a gente precisa receber um preço justo. O que tem é frete grátis para todo o Brasil até domingo, em qualquer pedido.
+
+Se quiser uma indicação, responda este e-mail contando o último livro que você amou. [[Quem responde é a Lia, aqui do balcão.|O convite para responder virou o que mais vendeu: cada resposta voltava com uma indicação feita à mão.]]
+
+Boa leitura,
+Lia e Otávio
+Sebo Nuvem`,
+ideia:{briefing:"Sebo online de margem apertada, sem como competir com os descontos da data.",
+insight:"Cliente de sebo não quer pechincha. Quer garimpo e conversa. A campanha trocou desconto por atenção pessoal.",
+decisoes:["Assunto que recusa o clima da data em vez de entrar nele.","Frete grátis como única oferta, dita no meio do texto, sem destaque.","Assinatura com os nomes de quem atende."],
+descartados:["BLACK FRIDAY: até 70% OFF em livros!","Última chance! Corre que acaba!"]},
+resultadoFrase:"A melhor semana de vendas do sebo, sem nenhum desconto.",
+resultados:[{label:"Taxa de abertura",nota:"Média dos 6 e-mails anteriores",antes:22,depois:41,un:"%"},{label:"Taxa de cliques",nota:"Mesma base",antes:1.8,depois:6.4,un:"%"},{label:"Respostas ao e-mail",nota:"Em 7 dias",antes:3,depois:286,un:""}]},
+
+{slug:"mar-de-linho",cliente:"Mar de Linho",area:"Publicidade",formato:"Roteiro de vídeo curto",ano:2025,
+titulo:"O vestido que dura dez verões",
+resumo:"Roteiro de 30 segundos para um ateliê de roupas em linho falar de durabilidade sem usar o discurso de sustentabilidade que o público já não escuta.",
+destaque:"1.240 compartilhamentos",
+texto:`0 a 3 s. Close em mãos dobrando um vestido de linho amassado.
+Texto na tela: [[Esse vestido tem 9 anos.|Os 3 primeiros segundos decidem se a pessoa fica. Um número concreto e estranho prende mais que uma pergunta.]]
+
+3 a 10 s. A dona do vestido, ao ar livre, usando a peça.
+Locução: Comprei em 2016. Foi para praia, casamento e mudança de cidade. Amassa? Amassa. Linho é assim.
+
+10 a 20 s. Ateliê. Tecido sendo cortado, costureira terminando a barra.
+Locução: [[A gente costura cada peça para que ela não precise ser substituída.|A frase evita a palavra "sustentável", que o público já ignora. Mostra a ideia sem usar o rótulo.]]
+
+20 a 27 s. Volta à dona do vestido, rindo, girando.
+Locução: É ter menos roupa e mais história.
+
+27 a 30 s. Logo e texto na tela: Mar de Linho. Feito para durar.
+
+Legenda do post: [[Conta pra gente: qual é a peça mais antiga do seu armário?|A pergunta da legenda transforma o público em prova. Os comentários viraram a campanha seguinte.]]`,
+ideia:{briefing:"Ateliê de linho queria mostrar que as peças duram, para justificar o preço sem falar em preço.",
+insight:"Uma cliente real com uma peça antiga é a prova. O roteiro gira em torno dela, e a marca quase não fala.",
+decisoes:["Personagem real no lugar de modelo.","Admitir o defeito (amassa) antes que alguém comente.","Fechar com uma pergunta que qualquer pessoa consegue responder."],
+descartados:["Moda sustentável que transforma o mundo","Seja consciente, vista Mar de Linho"]},
+resultadoFrase:"O vídeo foi o mais compartilhado do perfil e rendeu centenas de histórias de roupas antigas nos comentários.",
+resultados:[{label:"Retenção nos 3 primeiros segundos",nota:"Média dos vídeos anteriores",antes:41,depois:68,un:"%"},{label:"Compartilhamentos",nota:"Em 30 dias",antes:35,depois:1240,un:""},{label:"Comentários",nota:"Em 30 dias",antes:18,depois:530,un:""}]},
+
+{slug:"prumo",cliente:"Prumo Construtora",area:"Institucional",formato:"Página Sobre nós",ano:2024,
+titulo:"Sobre a Prumo",
+resumo:"Página institucional de uma construtora regional que dizia o mesmo que todas as outras. Virou uma lista de promessas que o cliente pode cobrar.",
+destaque:"Tempo na página de 0:38 para 2:10",
+texto:`Prumo é o fio com um peso na ponta que o pedreiro usa para saber se a parede está reta. [[Ele não mente: ou está no prumo, ou não está.|O nome da empresa já carregava a ideia da marca. O texto só precisou explicar a palavra.]]
+
+Começamos em 1998, em Campinas, com uma reforma de cozinha e dois funcionários. Hoje somos 140 pessoas e 63 obras entregues, de casas a prédios de oito andares.
+
+## O que a gente promete
+[[Prazo escrito em contrato, com multa para nós se atrasar.|No lugar de valores abstratos como qualidade e compromisso, três promessas que o cliente pode cobrar.]] Orçamento fechado, sem aditivo surpresa no meio da obra. E um engenheiro com nome e telefone, que atende.
+
+## O que a gente não faz
+Não começamos obra sem projeto aprovado. Não trocamos material especificado por um mais barato sem avisar. [[Não sumimos depois da entrega.|A seção mais lida da página, segundo o mapa de calor. Quase nenhuma construtora diz o que não faz.]] A garantia é de cinco anos, e a gente volta para conferir no primeiro.
+
+Se a parede está reta, a casa fica de pé. O resto é conversa.`,
+ideia:{briefing:"Construtora com ótima reputação no boca a boca e um site que dizia qualidade, compromisso e inovação, como todos os concorrentes.",
+insight:"Em obra, o medo do cliente é concreto: atraso, aditivo, sumiço. A página responde cada medo com uma promessa que dá para cobrar.",
+decisoes:["Abrir explicando o nome, porque ele já era a melhor metáfora disponível.","Criar a seção do que a empresa não faz.","Números exatos no lugar de expressões como mais de duas décadas."],
+descartados:["Construindo sonhos desde 1998","Qualidade, compromisso e inovação"]},
+resultadoFrase:"As pessoas passaram a ler a página inteira, e os pedidos de orçamento pelo site mais que triplicaram.",
+resultados:[{label:"Tempo médio na página",nota:"Mês anterior contra os 3 meses seguintes",antes:38,depois:130,un:"tempo"},{label:"Pedidos de orçamento pelo site",nota:"Por mês",antes:9,depois:31,un:""}]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=n=>n.toLocaleString("pt-BR");
+const fv=(v,u)=>u==="tempo"?Math.floor(v/60)+":"+String(v%60).padStart(2,"0"):u==="º"?v+"º":nf(v)+(u||"");
+const RX=/\[\[(.+?)\|(.+?)\]\]/g;
+const nwords=t=>t.replace(RX,"$1").replace(/^## /gm,"").split(/\s+/).filter(Boolean).length;
+const mins=w=>Math.max(1,Math.round(w/200));
+let store={};try{store=window.localStorage||{}}catch(e){}
+const sget=k=>{try{return store.getItem?store.getItem(k):null}catch(e){return null}};
+const sset=(k,v)=>{try{store.setItem&&store.setItem(k,v)}catch(e){}};
+
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function copy(txt,msg){try{navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast("Não deu para copiar. Selecione e copie."))}catch(e){toast("Não deu para copiar. Selecione e copie.")}}
+
+/* prova animada do topo */
+const PROVA=[
+{a:"Nosso café é ",c:"muito bom e feito com muito carinho",i:"torrado na terça, na sua xícara na quinta",d:".",n:"Específico vence adjetivo. Prazo dá para conferir."},
+{a:"",c:"Clique aqui para",i:"Quero",d:" receber meu cartão",n:"O botão fala na voz de quem clica."},
+{a:"Sua senha ",c:"é inválida",i:"precisa de pelo menos um número",d:".",n:"Erro bom diz o que fazer, não só o que deu errado."}
+];
+const sheet=$("#sheet"),ptx=$("#ptx"),pmn=$("#pmn"),dots=[...document.querySelectorAll("#dots i")];
+const pinta=k=>{const l=PROVA[k];ptx.innerHTML=`${esc(l.a)}<del>${esc(l.c)}</del> <ins>${esc(l.i)}</ins>${esc(l.d)}`;pmn.textContent=l.n;dots.forEach((d,j)=>d.classList.toggle("on",j===k))};
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(still){pinta(0);sheet.classList.add("s","i","n")}else{
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const run=async()=>{for(let k=0;;k=(k+1)%PROVA.length){pinta(k);sheet.classList.remove("f");await wait(1100);sheet.classList.add("s");await wait(800);sheet.classList.add("i");await wait(1100);sheet.classList.add("n");await wait(3600);sheet.classList.add("f");await wait(550);sheet.classList.remove("s","i","n")}};
+  run();
+}
+
+/* lista de trabalhos */
+const areas=[...new Set(PECAS.map(p=>p.area))];
+let filtro="Todos";
+function chips(){$("#chips").innerHTML=["Todos",...areas].map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a===filtro}">${esc(a)}</button>`).join("")}
+const TINT={"Publicidade":"blush","Produto e UX":"sky","Conteúdo":"sage","Institucional":"lav"};
+function cards(){$("#grid").innerHTML=PECAS.filter(p=>filtro==="Todos"||p.area===filtro).map(p=>`<button class="card" type="button" data-t="${TINT[p.area]||"sky"}" data-s="${esc(p.slug)}"><span class="ctype">${esc(p.formato)} para ${esc(p.cliente)}</span><h3>${esc(p.titulo)}</h3><span class="cfoot"><strong>${esc(p.destaque)}</strong><span>${mins(nwords(p.texto))} min de leitura</span></span></button>`).join("")}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filtro=b.dataset.a;chips();cards()});
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c){lastCard=c.dataset.s;location.hash=c.dataset.s}});
+chips();cards();
+
+/* leitor */
+const reader=$("#reader"),rs=$("#rscroll");
+let atual=null,aba="texto",lastCard=null;
+const sizes=[17,19,21,23];let sz=+(sget("rd-size")||1);if(!(sz>=0&&sz<sizes.length))sz=1;
+function applySize(){document.documentElement.style.setProperty("--rs",sizes[sz]+"px");sset("rd-size",sz);layoutNotes()}
+function corpo(t){let n=0;const notas=[];const html=t.trim().split(/\n\s*\n/).map(b=>{b=b.trim();if(b.startsWith("## ")&&!b.includes("\n"))return "<h3>"+esc(b.slice(3))+"</h3>";let pre="";if(b.startsWith("## ")){const k=b.indexOf("\n");pre="<h3>"+esc(b.slice(3,k))+"</h3>";b=b.slice(k+1)}const h=esc(b).replace(RX,(m,a,c)=>{n++;notas.push(c);return `<mark class="an" data-n="${n}" tabindex="0" role="button" aria-label="Trecho com nota ${n}">${a}<sup>${n}</sup></mark>`}).replace(/\n/g,"<br>");return pre+"<p>"+h+"</p>"}).join("");return {html,notas}}
+function delta(r){const d=r.depois-r.antes;if(r.un==="º")return (r.antes-r.depois)+" posições acima";if(r.un==="%")return (d>0?"+":"")+String(Math.round(d*10)/10).replace(".",",")+" p.p.";if(r.un==="tempo")return "+"+Math.round(d/r.antes*100)+"%";if(r.antes>0){const p=Math.round(d/r.antes*100);return (p>0?"+":"")+nf(p)+"%"}return ""}
+function abrir(slug){
+  const i=PECAS.findIndex(p=>p.slug===slug);if(i<0)return fechar(true);
+  const p=PECAS[i];atual=i;const w=nwords(p.texto);
+  $("#rmeta").innerHTML=`<span>${esc(p.formato)} para ${esc(p.cliente)}, ${esc(p.ano)}</span><span>${mins(w)} min de leitura</span>`;
+  $("#rtitle").textContent=p.titulo;$("#rsum").textContent=p.resumo;
+  const c=corpo(p.texto);$("#rtext").innerHTML=c.html;
+  $("#rnotes").innerHTML=`<p class="rnotes-h">Notas</p>`+c.notas.map((t,k)=>`<div class="nt" data-n="${k+1}"><b>Nota ${k+1}</b><p>${t}</p></div>`).join("");
+  const id=p.ideia;
+  $("#p-ideia").innerHTML=`<div class="idea"><section><h3>O pedido</h3><p>${esc(id.briefing)}</p></section><section><h3>A sacada</h3><p>${esc(id.insight)}</p></section><section><h3>Decisões de texto</h3><ul>${id.decisoes.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section><section><h3>Títulos que ficaram pelo caminho</h3><ul class="cut">${id.descartados.map(d=>`<li><s>${esc(d)}</s></li>`).join("")}</ul></section></div>`;
+  $("#p-result").innerHTML=`<p class="big">${esc(p.resultadoFrase)}</p>`+p.resultados.map(r=>{const mx=Math.max(r.antes,r.depois)*1.12||1;const pa=r.antes/mx*100,pd=r.depois/mx*100;return `<div class="mrow"><div class="lab"><b>${esc(r.label)}</b><small>${esc(r.nota||"")}</small></div><div class="trk" aria-hidden="true"><span class="seg" style="left:${Math.min(pa,pd)}%;width:${Math.abs(pd-pa)}%"></span><span class="dot a" style="left:${pa}%"></span><span class="dot d" style="left:${pd}%"></span></div><div class="vals"><span>${esc(fv(r.antes,r.un))} →</span><strong>${esc(fv(r.depois,r.un))}</strong><em>${esc(delta(r))}</em></div></div>`}).join("")+`<div class="legend"><span><i style="border:2px solid var(--mut)"></i>Antes</span><span><i style="background:var(--pen)"></i>Depois</span><span>Números de exemplo.</span></div>`;
+  const prev=PECAS[(i-1+PECAS.length)%PECAS.length],next=PECAS[(i+1)%PECAS.length];
+  $("#rnext").innerHTML=`<button type="button" data-s="${esc(prev.slug)}"><small>← Anterior</small><span>${esc(prev.titulo)}</span></button><button type="button" data-s="${esc(next.slug)}"><small>Próxima →</small><span>${esc(next.titulo)}</span></button>`;
+  reader.hidden=false;document.documentElement.style.overflow="hidden";
+  setAba("texto");rs.scrollTop=0;prog();hidePop();
+  $("#rclose").focus();
+  requestAnimationFrame(layoutNotes);
+}
+function fechar(semHash){
+  if(reader.hidden)return;reader.hidden=true;document.documentElement.style.overflow="";hidePop();
+  if(!semHash&&PECAS.some(p=>p.slug===location.hash.slice(1)))location.hash="trabalhos";
+  const c=lastCard&&document.querySelector(`.card[data-s="${lastCard}"]`);if(c)c.focus();
+}
+function setAba(t){aba=t;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));$("#p-texto").hidden=t!=="texto";$("#p-ideia").hidden=t!=="ideia";$("#p-result").hidden=t!=="result";$("#fminus").hidden=$("#fplus").hidden=t!=="texto";if(t==="texto")requestAnimationFrame(layoutNotes);prog()}
+function layoutNotes(){const col=$("#rnotes");if(reader.hidden||aba!=="texto"||innerWidth<1000)return;const base=col.getBoundingClientRect().top;let last=34;col.querySelectorAll(".nt").forEach(nt=>{const m=$(`#rtext mark[data-n="${nt.dataset.n}"]`);if(!m)return;const top=Math.max(m.getBoundingClientRect().top-base-4,last);nt.style.top=top+"px";last=top+nt.offsetHeight+16});col.style.minHeight=last+"px"}
+function marca(n,on){document.querySelectorAll(".nt,mark.an").forEach(el=>el.classList.toggle("on",on&&el.dataset.n===n))}
+const pop=$("#notepop");
+function hidePop(){pop.hidden=true}
+function showPop(m){const n=m.dataset.n;const nt=$(`#rnotes .nt[data-n="${n}"] p`);pop.querySelector("b").textContent="Nota "+n;pop.querySelector("p").textContent=nt?nt.textContent:"";pop.hidden=false}
+function prog(){const h=rs.scrollHeight-rs.clientHeight;$("#rprog").style.width=(h>0?rs.scrollTop/h*100:0)+"%"}
+$("#rtext").addEventListener("click",e=>{const m=e.target.closest("mark.an");if(!m)return;if(innerWidth<1000)showPop(m);else marca(m.dataset.n,true)});
+$("#rtext").addEventListener("keydown",e=>{const m=e.target.closest("mark.an");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(innerWidth<1000)showPop(m);else marca(m.dataset.n,true)}});
+$("#rtext").addEventListener("mouseover",e=>{const m=e.target.closest("mark.an");if(m)marca(m.dataset.n,true)});
+$("#rnotes").addEventListener("mouseover",e=>{const t=e.target.closest(".nt");if(t)marca(t.dataset.n,true)});
+$("#popclose").addEventListener("click",hidePop);
+$("#rclose").addEventListener("click",()=>fechar(false));
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){setAba(b.dataset.tab);rs.scrollTop=Math.min(rs.scrollTop,$("#rsum").offsetTop)}});
+$("#fminus").addEventListener("click",()=>{if(sz>0){sz--;applySize()}});
+$("#fplus").addEventListener("click",()=>{if(sz<sizes.length-1){sz++;applySize()}});
+$("#rlink").addEventListener("click",()=>copy(location.href,"Link da peça copiado"));
+$("#rnext").addEventListener("click",e=>{const b=e.target.closest("button");if(b){lastCard=b.dataset.s;location.hash=b.dataset.s}});
+$("#copymail").addEventListener("click",()=>copy($("#email").textContent,"E-mail copiado"));
+rs.addEventListener("scroll",prog,{passive:true});
+document.addEventListener("keydown",e=>{if(reader.hidden)return;if(e.key==="Escape"){if(!pop.hidden)hidePop();else fechar(false)}});
+const roNotes=new ResizeObserver(()=>layoutNotes());roNotes.observe($("#rtext"));
+addEventListener("resize",layoutNotes);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutNotes);
+const rota=()=>{const s=location.hash.slice(1);if(PECAS.some(p=>p.slug===s))abrir(s);else fechar(true)};
+addEventListener("hashchange",rota);
+applySize();rota();
+}
+</script>
+</body>
+</html>

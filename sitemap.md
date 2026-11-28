@@ -4,6 +4,7 @@
 
 - [Página inicial](https://www.zuellisites.com/) · [versão Markdown](https://www.zuellisites.com/index.md): quem é a Zuelli, serviços, o que está incluso, como funciona, perguntas frequentes e contato.
 - [Projetos](https://www.zuellisites.com/projetos/) · [versão Markdown](https://www.zuellisites.com/projetos/index.md): sites prontos para ver funcionando, por enquanto modelos demonstrativos.
+- [Portfólios](https://www.zuellisites.com/projetos/portfolios/) · [versão Markdown](https://www.zuellisites.com/projetos/portfolios/index.md): portfólios prontos para ver funcionando, por enquanto modelos demonstrativos.
 - [Blog](https://www.zuellisites.com/blog/) · [versão Markdown](https://www.zuellisites.com/blog/index.md): lista de artigos.
 - [Site ou Instagram?](https://www.zuellisites.com/blog/site-ou-instagram/) · [versão Markdown](https://www.zuellisites.com/blog/site-ou-instagram/index.md): o que cada um faz melhor, quando só o Instagram basta, quando o site faz falta e como usar os dois juntos.
 - [O que é landing page](https://www.zuellisites.com/blog/o-que-e-landing-page/) · [versão Markdown](https://www.zuellisites.com/blog/o-que-e-landing-page/index.md): o que é, diferença para um site, quando vale a pena, o que precisa ter e os erros mais comuns.
